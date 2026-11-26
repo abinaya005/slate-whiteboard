@@ -1,0 +1,289 @@
+:root {
+  /* Paper + marker-ink palette -- grounded in the actual subject (a whiteboard),
+     not the generic cream/terracotta or near-black/neon defaults. */
+  --paper: #faf9f6;
+  --surface: #ffffff;
+  --ink: #1f2430;
+  --ink-soft: #5b6274;
+  --line: #e4e2dc;
+  --marker-blue: #2f5fdb;
+  --marker-blue-dark: #234aad;
+  --marker-red: #d64545;
+  --marker-green: #2f9e63;
+  --marker-amber: #d99a2b;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+a { color: var(--marker-blue); text-decoration: none; }
+
+/* ---------- Layout shells ---------- */
+
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 1px 1px, var(--line) 1px, transparent 0) 0 0 / 24px 24px,
+    var(--paper);
+}
+
+.auth-card {
+  width: 380px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 36px 32px;
+  box-shadow: 0 8px 24px rgba(31, 36, 48, 0.06);
+}
+
+.brand {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  margin: 0 0 4px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--marker-blue);
+  display: inline-block;
+}
+
+.subtitle {
+  color: var(--ink-soft);
+  font-size: 14px;
+  margin: 0 0 24px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--ink-soft);
+}
+
+.field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: var(--font-body);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field input:focus {
+  outline: 2px solid var(--marker-blue);
+  outline-offset: 1px;
+  border-color: var(--marker-blue);
+}
+
+.btn {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.btn-primary { background: var(--marker-blue); color: white; }
+.btn-primary:hover { background: var(--marker-blue-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+
+.btn-danger { background: var(--marker-red); color: white; }
+.btn-ghost { background: transparent; border: 1.5px solid var(--line); color: var(--ink); }
+.btn-ghost:hover { border-color: var(--marker-blue); color: var(--marker-blue); }
+
+.error-text { color: var(--marker-red); font-size: 13px; margin: 0 0 12px; }
+.foot-note { font-size: 13px; color: var(--ink-soft); margin-top: 18px; text-align: center; }
+
+/* ---------- Dashboard ---------- */
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.dashboard {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.dashboard-toolbar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dashboard-toolbar input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.canvas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.canvas-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.canvas-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(31, 36, 48, 0.08);
+}
+
+.canvas-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 17px;
+}
+
+.canvas-card .meta { font-size: 12px; color: var(--ink-soft); }
+.canvas-card .row { display: flex; gap: 8px; margin-top: auto; }
+.canvas-card .row a, .canvas-card .row button {
+  flex: 1;
+  text-align: center;
+  font-size: 13px;
+  padding: 7px 10px;
+  border-radius: 6px;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 60px 0;
+  font-size: 14px;
+}
+
+/* ---------- Whiteboard ---------- */
+
+.board-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.board-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  flex-wrap: wrap;
+}
+
+.board-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  margin-right: auto;
+}
+
+.color-swatches { display: flex; gap: 6px; align-items: center; }
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50% 50% 50% 4px; /* marker-cap silhouette */
+  border: 2px solid transparent;
+  cursor: pointer;
+}
+.swatch.active { border-color: var(--ink); }
+
+.size-slider { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-soft); }
+
+.presence-list {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.presence-pill {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.save-indicator {
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.save-indicator.saving { color: var(--marker-amber); }
+.save-indicator.saved { color: var(--marker-green); }
+
+.canvas-wrap {
+  flex: 1;
+  position: relative;
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% 32px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 32px 100%,
+    var(--surface);
+}
+
+canvas { display: block; touch-action: none; }
+
+.share-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.share-row input {
+  padding: 7px 10px;
+  border: 1.5px solid var(--line);
+  border-radius: 6px;
+  font-size: 13px;
+  width: 160px;
+}
